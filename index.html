@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign in · Truenest ERP</title>
+<meta name="description" content="Truenest ERP: material requests, quotations, orders and stores.">
+<link rel="icon" type="image/png" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fcfaf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Truenest ERP">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--bg:#fcfaf7;--surface:#fff;--surface2:#f3efe9;--ink:#14231f;--muted:#5d6a64;--line:#e4ddd2;--navy:#143c34;--navy-ink:#f8f4f0;--amber:#b8975a;--amber-soft:#f1e7d3;--amber-ink:#6b4f1b;--ok:#1f7a50;--ok-soft:#dcefe3;--logo-grey:#52585f;
+  --font-d:'Fraunces',Georgia,serif;--font-b:'Open Sans','Segoe UI',Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1b17;--surface:#12261f;--surface2:#1a3830;--ink:#f1ebe0;--muted:#9fb1a8;--line:#264439;--navy:#d2b67e;--navy-ink:#10201b;--amber:#d2b67e;--amber-soft:#3a3118;--amber-ink:#ecd7a6;--ok:#6fd7a0;--ok-soft:#14372a;--logo-grey:#a9b6af}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:var(--font-b);color:var(--ink);background:var(--bg)}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);margin-bottom:20px;letter-spacing:.3em;font-weight:700;font-size:14px}
+.brand i{display:block;width:26px;height:2px;background:var(--amber)}
+.card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:34px 28px 24px;box-shadow:0 1px 2px rgba(20,35,31,.05),0 18px 40px -20px rgba(20,35,31,.25);text-align:center;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--navy),var(--amber))}
+.wordmark{display:block;width:100%;max-width:280px;height:auto;margin:6px auto 4px}
+.lg0{fill:#f7bf39}.lg1{fill:var(--ink)}.lg2{fill:var(--logo-grey)}
+.logo{width:76px;height:76px;border-radius:18px;border:1px solid var(--line);box-shadow:0 6px 18px -8px rgba(20,35,31,.3)}
+h1{font-family:var(--font-d);font-size:26px;margin:18px 0 4px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 26px;line-height:1.5}
+.note{display:none;background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:10px 12px;font-size:14px;margin:-8px 0 20px;font-weight:600}
+.gbtn{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px 18px;border-radius:12px;background:var(--navy);color:var(--navy-ink);text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit;transition:transform .08s;box-shadow:0 8px 18px -10px rgba(20,60,52,.6)}
+.gbtn:active{transform:scale(.99)}
+.gbtn .g{width:22px;height:22px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.hint{font-size:13px;color:var(--muted);margin:12px 0 0}
+.hint b{color:var(--ink);font-weight:600}
+.sep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:24px 0 14px;text-transform:uppercase;letter-spacing:.12em}
+.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--line)}
+.ibtn{display:block;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;font-family:inherit;margin-bottom:6px}
+details{text-align:left}
+summary{list-style:none;cursor:pointer;text-align:center;font-size:14px;color:var(--muted);padding:6px}
+summary::-webkit-details-marker{display:none}
+summary b{color:var(--amber-ink)}
+.how{border:1px solid var(--line);border-radius:12px;padding:4px 14px 8px;margin-top:8px;background:var(--surface2)}
+.how h2{font-size:14px;margin:10px 0 4px}
+.how ol{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--muted)}
+.how b{color:var(--ink)}
+#qr{display:inline-block;padding:8px;background:#fff;border-radius:8px;margin:6px 0}
+.foot{color:var(--muted);font-size:12px;margin-top:22px;text-align:center;line-height:1.6}
+.hide{display:none}
+</style></head><body>
+<main class="card">
+  <svg class="wordmark" viewBox="0 0 3000 550" role="img" aria-label="Truenest Builders"><path class="lg0" fill-rule="evenodd" d="m73.57 549.49c0 0 15.03-437.15 475.16-469.5v81.57c0 0-392.52 63.31-372.78 387.93z"/><path class="lg1" fill-rule="evenodd" d="m545.93 0.81c3.47-1.86-0.26 3.47 3.2 3.2 0 33.59 0 67.18 0 102.37 1.87 3.47-3.46-0.27-3.2 2.93-33.06 1.28-66.13 3.19-101.08 12.68-26.76 5.93-61.76 18.92-81.17 28.07-73.48 34.66-125.45 80.62-171.04 140.28-21.66 30.61-39.08 59.53-56.48 104.96-17.17 46.46-28.2 100.71-27.03 153.8-35.73 0.84-71.47 0.01-108.81-0.19-1.61-70.01 16.09-150.31 43.26-214.13 25.52-59.15 53.07-99.33 86.35-142.03q0.38-0.43 0.8-0.8c0.5-0.42 0.93-0.7 1.36-1.26q0.13-0.16 0.24-0.34 17.59-22.28 38.4-41.58c14.23-13.2 29.45-25.21 45.6-35.99 2.93 1.33 1.07-2.13 0-3.2-35.73 0-71.47 0-108.87 0.07-27.46-0.31-55.67 0.12-83.47-0.72 0.42-15.97 6.6-89.94 84.46-108.12 145.35 0 290.9 0 437.48 0z"/><path class="lg2" fill-rule="evenodd" d="m517.13 139.97c10.14 0 20.27 0 31.65 0.36 0.88 32.7 0.01 67.16 0.35 102.01 0 71.71 0 143.43 0 215.7-12.53 70.74-63.2 87.64-92.61 91.4q-8.04 0-16.19 0c0-93.31 0-186.61-1.79-280.58-56.75 23.64-94.04 53.84-128.1 96.3-16.1 20.81-28.88 41.01-42.21 73.82-13.58 32.94-20.18 72.05-20.24 110.12-34.89 0.84-71.45 0.01-108.34-0.26-2.4-55.95 13.37-122.19 37.55-173.26 30.02-63.04 70.94-111.17 122.03-151.4 24.65-18.69 53.83-36.94 86.99-51.64 38.59-15.36 87.33-29.94 130.91-32.57z"/><path class="lg1" fill-rule="evenodd" d="m846.83 502.79v0.12c8.64 0.48 17.88 7.79 17.88 20.74 0 19.31-14.16 25.06-29.28 25.06h-38.62v-87.77h37.3c16.08 0 27 6.36 27 23.98 0 9.24-5.64 17.51-14.28 17.87zm1.08 19.9c0-7.79-5.4-11.15-14.04-11.15h-20.27v22.31h20.63c8.28 0 13.68-3.36 13.68-11.16zm-34.31-26.14h18.84c8.63 0 11.87-4.07 11.87-10.91 0-6.71-4.56-9.83-11.76-9.83h-18.95zm116.25 16.79v-52.4h16.8v52.4c0 17.62 13.07 22.18 20.87 22.18 7.8 0 20.87-4.56 20.87-22.18v-52.4h16.8v52.4c0 22.42-14.76 36.93-37.67 36.93-22.79 0-37.67-14.51-37.67-36.93zm164.12 35.37h-16.8v-87.77h16.8zm135.2-14.87v14.87h-63.22v-87.77h16.8v72.9zm62.14 14.87v-87.77h34.67c28.19 0 44.03 17.02 44.03 43.88 0 26.74-15.36 43.89-44.03 43.89zm16.8-15.11h17.87c12.36 0 27.11-4.32 27.11-28.66 0-24.46-14.87-28.9-27.11-28.9h-17.87zm142.04-57.79v21.94h42.47v14.87h-42.47v21.22h47.87v14.87h-64.54v-87.77h64.54v14.87zm133.52 44.96v27.94h-16.67v-87.77h39.83c17.87 0 30.23 12.47 30.23 30.22 0 13.19-7.2 25.06-18.24 28.06l21.95 29.49h-20.03l-20.39-27.94zm0-14.62h19.19c14.16 0 17.52-7.68 17.52-15.11 0-8.52-5.16-15.23-17.52-15.23h-19.19zm126.33 18.22c5.99 4.8 18.71 10.56 28.91 10.56 12.59 0 16.79-5.04 16.79-10.44 0-8.27-9.48-10.19-19.91-12.23-10.32-2.03-33.47-5.27-33.47-26.5 0-20.62 18.59-26.13 33.35-26.13 14.75 0 23.87 4.55 32.75 11.27l-9.24 12.71c-7.2-4.92-15.83-8.4-25.31-8.4-6.6 0-14.76 2.04-14.76 8.88 0 8.03 11.16 10.19 20.4 12.11 10.55 2.15 32.99 3.83 32.99 27.34 0 18.1-13.56 26.85-33.35 26.85-18.24 0-28.31-6.47-37.55-13.31z"/><path class="lg1" fill-rule="evenodd" d="m1774.78 271.07h-254.23c0.23 32.95 3.52 62.78 23.26 88.96 8.16 10.82 19.86 18.48 32.73 22.67 29.21 9.52 58.59 9.35 86.91-2.32 26.25-10.81 39.01-34.16 42.81-62.86 21.01 1.76 41.49 0.98 64.53 0.98-2.64 24.05-13.72 42.27-29.59 57.24-29.05 27.4-65.4 38.9-104.07 42.22-37.24 3.19-74.58 2.71-110.37-10.92-28.43-10.83-52.84-27.04-70.07-52.83-1.13-1.69-2.68-3.1-5.84-6.69 0 23.16 0 43.77 0 65.29h-87.77v-44.03c-7.23 7.82-12.34 14.26-18.36 19.69-46.92 42.35-134.87 42.12-181.61-0.77-20.02-18.38-29.33-42.33-29.76-69.12-0.74-45.37-0.77-90.76-0.19-136.14 0.15-11.43-4.11-14.4-14.43-14.79-33.07-1.24-57.48 11.9-72.57 41.76-11.22 22.21-17.03 45.72-17.09 70.6-0.09 39.15-0.05 78.31-0.07 117.46-0.01 4.8 0 9.6 0 15.33h-86.8v-287.66h86.26c0 17.59 0 34.77 0 52.3 1.97-0.58 3.16-0.58 3.37-1.04 21.29-45.6 58.18-57.18 108.41-57.18 29.44 0 40.53 0.4 60.76 0.4 6.43 0 11.7 0.15 19.73 0.56 0 5.52 0 10.29 0 15.06 0 56.5-0.02 113.01 0.01 169.51 0.01 7.57 0.01 15.14 0.46 22.68 1.86 31.43 16.27 52.08 41 59.08 29.95 8.46 63.18-2.2 79.95-25.65 13.92-19.46 20.24-41.43 20.38-65.09 0.31-51.61 0.19-103.22 0.25-154.83 0-4.83 0-9.65 0-15.76h87.38c0 21.49 0 42.27 0 63.83 2.08-0.58 3.66-0.53 4.14-1.23 27.7-40.54 67.45-60.47 114.83-66.84 35.98-4.84 71.8-3.85 106.83 6.52 65.5 19.39 102.79 73.08 98.82 143.61zm-85.01-31.76c-2.67-53.81-32.18-88.41-76.27-90.19-49.81-2.02-81.91 29.65-90.1 90.19zm-621.27-202.9h-170.33v376.72h-100.7v-376.35h-171.87v-35.29h442.9z"/><path class="lg1" fill-rule="evenodd" d="m1989.14 93.37q24.12 0 43.14 6.19 19.01 6.19 31.23 14.84 12.21 8.66 20.72 24.12 8.5 15.47 12.68 27.52 2.62 7.59 4.45 18.36 12.98-30.84 38.28-52.37 44.22-38.66 114.11-38.66 69.58 0 113.8 38.66 25.49 21.58 38.62 52.25 1.97-19.16 9.68-34.47 10.36-20.57 28.91-32.63 18.56-12.06 42.22-17.93 23.65-5.88 52.1-5.88 28.45 0 51.8 5.88 23.35 5.88 41.91 18.24 10.97 7.32 19.07 17.76v-29.2h50.72v-63.39h91.22v63.39h69.58v45.46h-69.58v181.22q0 14.22 10.05 24.58 10.05 10.36 24.59 10.36h34.94v45.46q-34.63 12.68-72.36 12.68-18.25 0-33.55-3.87-15.31-3.87-27.99-12.37-12.68-8.5-19.79-23.81-7.12-15.3-7.11-36.02v-198.23h-40.73q10.21 21.24 10.21 49.48h-91.23q0-31.23-9.58-46.7-9.59-15.46-32.17-15.46-21.65 0-32 12.06-10.36 12.06-10.36 27.21 0 12.38 6.34 20.41 6.33 8.05 17.16 11.76 10.82 3.71 24.74 5.87 13.91 2.17 29.38 3.87 15.46 1.7 30.92 4.33 15.46 2.63 29.38 8.96 13.91 6.35 24.74 16.09 10.82 9.74 17.16 26.9 6.34 17.17 6.34 40.67 0 28.14-11.13 49.47-11.13 21.34-31.08 34.02-19.94 12.68-45.46 19.02-25.51 6.34-56.13 6.34-30.92 0-56.59-6.34-25.67-6.34-45.61-19.02-19.95-12.67-31.08-33.71-4.32-8.15-6.96-17.27-12.2 21.56-31.29 37.68-44.22 38.66-113.8 38.66-69.89 0-114.11-38.66-21.08-17.94-33.61-42.3c0 35.33 0 68.19 0 68.28h-90.92v-153.39q0-18.24-0.77-31.85-0.78-13.6-2.78-28.29-2.02-14.69-6.34-24.9-4.34-10.2-10.67-18.86-6.34-8.66-16.24-12.83-9.9-4.18-22.88-4.18-14.85 0-25.82 6.49-10.98 6.5-17.17 16.7-6.18 10.21-9.89 26.29-3.71 16.08-4.8 31.39-1.08 15.31-1.08 35.72v157.71h-91.23v-307.08h91.23v44.22q15.46-25.97 38.97-41.44 23.5-15.46 53.5-15.46zm430.98 166.37q0 7.43-1.23 22.89h-239.36q0 44.84 18.71 71.28 18.71 26.44 55.51 26.44 60.61 0 68.34-62.16h161.33q0 30.31 14.38 46.23 14.38 15.93 41.28 15.93 24.74 0 38.66-12.83 13.92-12.83 13.92-30.46-0.01-12.37-6.34-20.57-6.35-8.19-17.17-12.21-10.82-4.02-24.74-6.19-13.91-2.16-29.37-4.02-15.47-1.85-30.93-4.64-15.46-2.78-29.38-9.12-13.91-6.34-24.74-15.93-4.93-4.36-8.93-10.26 0.06 2.79 0.06 5.62zm-240.59-22.57h148.75q0-45.15-19.02-71.74-19.02-26.6-55.51-26.6-36.18 0-55.2 26.75-19.02 26.75-19.02 71.59z"/></svg>
+  <h1>Welcome to Truenest ERP</h1>
+  <p class="sub">Material requests, quotations, purchase orders and stores.</p>
+  <p class="note" id="out">You have signed out.</p>
+
+  <a class="gbtn" id="go" href="#">
+    <span class="g"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg></span>
+    Sign in with Truenest
+  </a>
+  <p class="hint">Use your <b>@truenest.co.in</b> Google account.</p>
+
+  <div class="sep">or</div>
+  <button class="ibtn hide" id="install">Install app on this device</button>
+  <details id="det">
+    <summary id="sum"><b>Install on this device</b> · add the icon to your home screen</summary>
+    <div class="how hide" id="ios"><h2>iPhone or iPad</h2><ol>
+      <li>Open this page in <b>Safari</b>. From WhatsApp, tap <b>Open in Safari</b> first.</li>
+      <li>Tap <b>Share</b> (square with an arrow).</li>
+      <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
+    <div class="how hide" id="android"><h2>Android</h2><ol>
+      <li>Open this page in <b>Chrome</b>. From WhatsApp, tap <b>⋮</b> then <b>Open in Chrome</b>.</li>
+      <li>Tap <b>⋮</b>, then <b>Add to Home screen</b> or <b>Install app</b>.</li></ol></div>
+    <div class="how hide" id="desktop"><h2>Laptop</h2><ol>
+      <li>In <b>Chrome</b> or <b>Edge</b>, click the install icon at the right of the address bar.</li>
+      <li>Mac with Safari: <b>File</b>, then <b>Add to Dock</b>.</li></ol>
+      <h2>On your phone</h2><p style="font-size:13px;margin:0;color:var(--muted)">Scan with your phone camera.</p>
+      <div style="text-align:center"><div id="qr"></div></div></div>
+  </details>
+</main>
+<p class="foot">🔒 Secure sign-in by Google<br>For Truenest staff only. Next time this link opens the app directly.<br>To see this page again, add <b>?install</b> to the link.</p>
+
+<script src="qr.js"></script>
+<script>
+/* Put the Web app URL from Google Apps Script (it ends in /exec) between the quotes. */
+var APP_URL="https://script.google.com/a/macros/truenest.co.in/s/AKfycbwporpn_reP4mzoQvjVXssQAAl3O4crmbDvdWI8s5ldfTjxBAfZPTNlHv7zmBPJArwt/exec";   /* Truenest ERP production */
+
+var $=function(id){return document.getElementById(id)};
+/* Sign in button opens Google's account chooser, so people with a personal and a Truenest account in one browser pick the right one */
+$("go").href="https://accounts.google.com/AccountChooser?continue="+encodeURIComponent(APP_URL);
+var ua=navigator.userAgent;
+var standalone=(navigator.standalone===true)||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+/* Opened from the home-screen icon: go straight to the ERP. */
+if(standalone&&APP_URL.indexOf("http")===0){location.replace(APP_URL)}
+/* First visit in a browser: show this page. Later visits go straight to the ERP. ?install shows this page again; ?signedout (where Log out in the app lands) shows it with a "signed out" note. */
+var signedOut=/[?&]signedout/.test(location.search);
+var again=signedOut||/[?&]install/.test(location.search);
+try{
+  if(!standalone&&!again&&localStorage.getItem("tnerp_seen")==="1"&&APP_URL.indexOf("http")===0){location.replace(APP_URL)}
+  localStorage.setItem("tnerp_seen","1");
+}catch(e){}
+if(signedOut)$("out").style.display="block";else if(again)$("det").open=true;
+
+var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var isAndroid=/Android/.test(ua);
+$(isIOS?"ios":isAndroid?"android":"desktop").classList.remove("hide");
+
+if(!isIOS&&!isAndroid&&window.qrcode){
+  try{var q=qrcode(0,"M");q.addData(location.href.split("#")[0].split("?")[0]+"?install");q.make();$("qr").innerHTML=q.createSvgTag({cellSize:4,margin:0})}catch(e){}
+}
+
+/* Chrome, Edge and Android offer a one-tap install. */
+var prompt=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();prompt=e;$("install").classList.remove("hide");$("sum").innerHTML="Other ways to install"});
+$("install").addEventListener("click",function(){
+  if(!prompt)return;prompt.prompt();
+  prompt.userChoice.then(function(){prompt=null;$("install").classList.add("hide")});
+});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+</script></body></html>
